@@ -23,7 +23,7 @@ logging.basicConfig(
 )
 log = logging.getLogger(__name__)
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root))
 
 

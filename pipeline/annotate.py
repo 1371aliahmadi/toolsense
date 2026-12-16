@@ -27,7 +27,7 @@ import re
 import argparse
 from pathlib import Path
 
-ROOT        = Path(__file__).resolve().parent
+ROOT        = Path(__file__).resolve().parent.parent
 TASKS_PATH  = ROOT / "data" / "label_studio_tasks.json"
 OUT_PATH    = ROOT / "data" / "annotations_export.json"
 

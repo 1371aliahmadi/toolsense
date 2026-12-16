@@ -20,7 +20,7 @@ from pathlib import Path
 
 warnings.filterwarnings("ignore")
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root))
 
 ANNOTATIONS_PATH = root / "data" / "annotations_final.json"

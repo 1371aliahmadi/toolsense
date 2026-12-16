@@ -21,7 +21,7 @@ Usage:
     python src/annotation/llm_annotator.py --provider gemini --model gemini-2.0-flash
 
 Output: data/annotations_export.json  (same format as manual Label Studio export)
-Then run: python run_phase08.py --convert
+Then run: python pipeline/run_phase08.py --convert
 """
 
 import json
@@ -201,7 +201,7 @@ def main():
     # Load tasks
     if not TASKS_PATH.exists():
         print(f"ERROR: Tasks file not found: {TASKS_PATH}")
-        print("Run `python run_phase08.py` first to generate tasks.")
+        print("Run `python pipeline/run_phase08.py` first to generate tasks.")
         return
 
     with open(TASKS_PATH, encoding="utf-8") as f:
@@ -296,7 +296,7 @@ def main():
     print(f"  Queries with >= 1 relevant tool: {n_labeled}/{len(export)}")
     print(f"  Avg relevant tools per query:    {avg_rel:.1f}")
     print(f"  Output saved to: {OUTPUT_PATH}")
-    print(f"\nNext step: python run_phase08.py --convert")
+    print(f"\nNext step: python pipeline/run_phase08.py --convert")
 
 
 if __name__ == "__main__":

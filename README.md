@@ -108,13 +108,15 @@ toolsense/
 │   └── best_weights.yaml       # Optuna-tuned ranking weights
 ├── data/                       # Raw/clean CSVs, Qdrant store, annotation exports
 ├── k8s/                        # Kubernetes deployment + service manifests
-├── run_phase01.py              # Scrape
-├── run_phase02.py              # Clean & validate
-├── run_phase03.py              # Embed & index
-├── run_phase05.py              # Tune weights (Optuna)
-├── run_phase06.py              # Evaluate
-├── run_phase08.py              # Ground-truth annotation pipeline
-├── run_phase09.py              # Start API + UI
+├── pipeline/                   # One script per stage, run from the repo root
+│   ├── run_phase01.py          # Scrape
+│   ├── run_phase02.py          # Clean & validate
+│   ├── run_phase03.py          # Embed & index
+│   ├── run_phase05.py          # Tune weights (Optuna)
+│   ├── run_phase06.py          # Evaluate
+│   ├── run_phase08.py          # Ground-truth annotation pipeline
+│   ├── run_phase09.py          # Start API + UI
+│   └── ...                     # Other stages, ablation and helper scripts
 ├── Dockerfile
 ├── docker-compose.yml
 └── dvc.yaml                    # DVC pipeline (scrape → clean → embed → tune → eval)
@@ -142,9 +144,9 @@ cp .env.example .env
 ### 3. Run the pipeline (first time only)
 
 ```bash
-python run_phase01.py   # scrape ~2100 tools
-python run_phase02.py   # clean & validate
-python run_phase03.py   # embed + build Qdrant index
+python pipeline/run_phase01.py   # scrape ~2100 tools
+python pipeline/run_phase02.py   # clean & validate
+python pipeline/run_phase03.py   # embed + build Qdrant index
 ```
 
 > **Skip this** if `data/clean_tools.csv` and `data/qdrant/` already exist.
@@ -152,7 +154,7 @@ python run_phase03.py   # embed + build Qdrant index
 ### 4. Start the app
 
 ```bash
-python run_phase09.py
+python pipeline/run_phase09.py
 ```
 
 This launches:
@@ -233,13 +235,13 @@ dvc dag             # visualise DAG
 
 | Stage | Script | Output |
 |-------|--------|--------|
-| `scrape` | `run_phase01.py` | `data/raw_tools.csv` |
-| `clean` | `run_phase02.py` | `data/clean_tools.csv` |
-| `embed` | `run_phase03.py` | `data/qdrant/` |
-| `tune` | `run_phase05.py` | `config/best_weights.yaml` |
-| `evaluate` | `run_phase06.py` | `data/eval_metrics.json` |
+| `scrape` | `pipeline/run_phase01.py` | `data/raw_tools.csv` |
+| `clean` | `pipeline/run_phase02.py` | `data/clean_tools.csv` |
+| `embed` | `pipeline/run_phase03.py` | `data/qdrant/` |
+| `tune` | `pipeline/run_phase05.py` | `config/best_weights.yaml` |
+| `evaluate` | `pipeline/run_phase06.py` | `data/eval_metrics.json` |
 | `annotate` | LLM annotator | `data/annotations_export.json` |
-| `ground_truth` | `run_phase08.py` | `data/ground_truth.json` |
+| `ground_truth` | `pipeline/run_phase08.py` | `data/ground_truth.json` |
 
 ---
 

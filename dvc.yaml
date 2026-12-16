@@ -1,18 +1,18 @@
 stages:
   # ── Stage 1: Scrape raw data ──────────────────────────────────────────────
   scrape:
-    cmd: python run_phase01.py
+    cmd: python pipeline/run_phase01.py
     deps:
-      - run_phase01.py
+      - pipeline/run_phase01.py
       - src/data/
     outs:
       - data/raw_tools.csv
 
   # ── Stage 2: Clean & validate ────────────────────────────────────────────
   clean:
-    cmd: python run_phase02.py
+    cmd: python pipeline/run_phase02.py
     deps:
-      - run_phase02.py
+      - pipeline/run_phase02.py
       - src/ingestion/
       - data/raw_tools.csv
     outs:
@@ -20,9 +20,9 @@ stages:
 
   # ── Stage 3: Build vector index ──────────────────────────────────────────
   embed:
-    cmd: python run_phase03.py
+    cmd: python pipeline/run_phase03.py
     deps:
-      - run_phase03.py
+      - pipeline/run_phase03.py
       - src/embeddings/
       - data/clean_tools.csv
     outs:
@@ -30,9 +30,9 @@ stages:
 
   # ── Stage 4: Tune weights ────────────────────────────────────────────────
   tune:
-    cmd: python run_phase05.py
+    cmd: python pipeline/run_phase05.py
     deps:
-      - run_phase05.py
+      - pipeline/run_phase05.py
       - src/tuning/
       - data/qdrant/
     outs:
@@ -40,9 +40,9 @@ stages:
 
   # ── Stage 5: Evaluate ────────────────────────────────────────────────────
   evaluate:
-    cmd: python run_phase06.py
+    cmd: python pipeline/run_phase06.py
     deps:
-      - run_phase06.py
+      - pipeline/run_phase06.py
       - src/evaluation/
       - data/qdrant/
       - config/best_weights.yaml
@@ -61,9 +61,9 @@ stages:
 
   # ── Stage 7: Convert annotations ─────────────────────────────────────────
   ground_truth:
-    cmd: python run_phase08.py --convert
+    cmd: python pipeline/run_phase08.py --convert
     deps:
-      - run_phase08.py
+      - pipeline/run_phase08.py
       - data/annotations_export.json
     outs:
       - data/ground_truth.json

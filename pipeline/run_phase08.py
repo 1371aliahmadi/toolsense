@@ -38,7 +38,7 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(message)s",
 )
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root))
 
 QDRANT_PATH   = str(root / "data" / "qdrant")

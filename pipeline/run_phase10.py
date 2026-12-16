@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 
 
 def check(label: str, condition: bool, hint: str = "") -> bool:

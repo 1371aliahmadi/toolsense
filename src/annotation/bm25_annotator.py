@@ -25,7 +25,7 @@ Output:
 
 Usage:
     python src/annotation/bm25_annotator.py
-    python run_phase08.py --convert
+    python pipeline/run_phase08.py --convert
 """
 
 import json
@@ -252,7 +252,7 @@ def main():
     print(f"  Tasks  → {TASKS_PATH}")
     print(f"  Export → {OUTPUT_PATH}")
     print("=" * 55)
-    print("\nNext step:  python run_phase08.py --convert")
+    print("\nNext step:  python pipeline/run_phase08.py --convert")
 
 
 if __name__ == "__main__":

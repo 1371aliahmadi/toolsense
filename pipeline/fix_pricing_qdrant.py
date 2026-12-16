@@ -12,7 +12,7 @@ import pandas as pd
 import yaml
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 CLEAN_CSV   = ROOT / "data" / "clean_tools.csv"

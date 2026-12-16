@@ -32,7 +32,7 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 logging.getLogger("src").setLevel(logging.WARNING)
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root))
 
 import yaml

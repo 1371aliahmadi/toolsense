@@ -52,7 +52,7 @@ def main():
         sys.exit(1)
 
     # Add project root to path
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parent.parent
     sys.path.insert(0, str(root))
 
     from src.data_pipeline.scraper_futurepedia import scrape_futurepedia

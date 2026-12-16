@@ -21,7 +21,7 @@ load_dotenv()
 warnings.filterwarnings("ignore")
 logging.basicConfig(level=logging.WARNING)
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root))
 
 QDRANT_PATH = str(root / "data" / "qdrant")

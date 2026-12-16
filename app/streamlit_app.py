@@ -152,7 +152,7 @@ def call_search(query, top_k=10):
             r.raise_for_status()
             return r.json()
         except requests.exceptions.ConnectionError:
-            st.error("⚠️ API not running — start it: `python run_phase09.py`")
+            st.error("⚠️ API not running — start it: `python pipeline/run_phase09.py`")
             return None
         except requests.exceptions.ReadTimeout:
             if attempt == 0:
