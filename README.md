@@ -22,6 +22,8 @@
 
 The system combines **SBERT semantic embeddings** with **BM25 keyword matching** and a **gradient category scorer** into a single hybrid ranking pipeline — with weights tuned by Optuna and monitored for drift with Evidently.
 
+![ToolSense search page](docs/ui/search_page.png)
+
 ---
 
 ## Architecture
